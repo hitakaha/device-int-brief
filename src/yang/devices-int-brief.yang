@@ -1,0 +1,60 @@
+module devices-int-brief {
+
+  namespace "http://example.com/devices-int-brief";
+  prefix devices-int-brief;
+
+  import ietf-inet-types {
+    prefix inet;
+  }
+  import tailf-common {
+    prefix tailf;
+  }
+  import tailf-ncs {
+    prefix ncs;
+  }
+
+  description
+    "Bla bla...";
+
+  revision 2016-01-01 {
+    description
+      "Initial revision.";
+  }
+
+  //container action {
+  augment /ncs:devices/ncs:device {
+    tailf:action int-brief {
+      tailf:actionpoint devices-int-brief-action;
+      output {
+        leaf result {
+          type string;
+        }
+      }
+    }
+  }
+  list devices-int-brief {
+    description "This is an RFS skeleton service";
+
+    key name;
+    leaf name {
+      tailf:info "Unique service id";
+      tailf:cli-allow-range;
+      type string;
+    }
+
+    uses ncs:service-data;
+    ncs:servicepoint devices-int-brief-servicepoint;
+
+    // may replace this with other ways of refering to the devices.
+    leaf-list device {
+      type leafref {
+        path "/ncs:devices/ncs:device/ncs:name";
+      }
+    }
+
+    // replace with your own stuff here
+    leaf dummy {
+      type inet:ipv4-address;
+    }
+  }
+}
